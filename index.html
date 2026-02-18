@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number to Words</title>
+</head>
+<body>
+
+<h3>Enter number (0-999)<h3>
+
+<input type="text" id="num">
+<button onclick="convert()">Convert</button>
+
+<p id="result"></p>
+
+<script>
+function convert() {
+    let input = document.getElementById("num").value;
+    let result = document.getElementById("result");
+
+    if (!/^[0-9]+$/.test(input)) {
+        result.innerHTML = "Only numbers allowed";
+        return;
+    }
+
+    let n = parseInt(input);
+
+    if (n > 999) {
+        result.innerHTML = "Enter number between 0 and 999";
+        return;
+    }
+
+    result.innerHTML = toWords(n);
+}
+
+function toWords(n) {
+    let ones = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine",
+                "Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen",
+                "Sixteen","Seventeen","Eighteen","Nineteen"];
+
+    let tens = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+
+    if (n < 20) return ones[n];
+
+    if (n < 100)
+        return tens[Math.floor(n/10)] + (n%10 ? " " + ones[n%10] : "");
+
+    let h = ones[Math.floor(n/100)] + " Hundred";
+    let r = n % 100;
+
+    if (r == 0) return h;
+    if (r < 20) return h + " " + ones[r];
+
+    return h + " " + tens[Math.floor(r/10)] +
+           (r%10 ? " " + ones[r%10] : "");
+}
+</script>
+
+</body>
+</html>
